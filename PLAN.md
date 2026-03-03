@@ -344,19 +344,19 @@ it('generateRoomCode produces unique codes across 1000 iterations')
 
 #### 1-C. 구현 체크리스트
 
-- [ ] pnpm workspace 초기화 (`pnpm-workspace.yaml`)
-- [ ] `tsconfig.base.json` (strict, ESNext target, paths alias)
-- [ ] `packages/shared/package.json` + tsup 설정
-- [ ] `packages/shared/src/types/socket.types.ts`
-- [ ] `packages/shared/src/types/room.types.ts`
-- [ ] `packages/shared/src/types/webrtc.types.ts` (ICE_RESTART_MAX 등 WebRTC 상수 re-export, 브라우저 전용 타입 제외)
-- [ ] `packages/shared/src/errors.ts`
-- [ ] `packages/shared/src/constants.ts`
-- [ ] `packages/shared/src/validation.ts` (Zod)
-- [ ] `packages/shared/src/utils.ts` (roomCode 생성 함수)
-- [ ] `packages/shared/src/index.ts` (barrel export)
-- [ ] Vitest 설정 + 테스트 통과 확인
-- [ ] `pnpm build` 로 ESM/CJS 출력 확인
+- [x] pnpm workspace 초기화 (`pnpm-workspace.yaml`)
+- [x] `tsconfig.base.json` (strict, ESNext target, paths alias)
+- [x] `packages/shared/package.json` + tsup 설정
+- [x] `packages/shared/src/types/socket.types.ts`
+- [x] `packages/shared/src/types/room.types.ts`
+- [x] `packages/shared/src/types/webrtc.types.ts` (ICE_RESTART_MAX 등 WebRTC 상수 re-export, 브라우저 전용 타입 제외)
+- [x] `packages/shared/src/errors.ts`
+- [x] `packages/shared/src/constants.ts`
+- [x] `packages/shared/src/validation.ts` (Zod)
+- [x] `packages/shared/src/utils.ts` (roomCode 생성 함수)
+- [x] `packages/shared/src/index.ts` (barrel export)
+- [x] Vitest 설정 + 테스트 통과 확인
+- [x] `pnpm build` 로 ESM/CJS 출력 확인
 
 ### 핵심 타입 정의
 
@@ -822,20 +822,20 @@ describe('HMAC TURN credentials', () => {
 
 #### 2-G. 구현 체크리스트
 
-- [ ] `apps/signaling-server/package.json` + tsconfig.json
-- [ ] `src/index.ts` — HTTP 서버 + 소켓 초기화 + health + graceful shutdown
-- [ ] `src/rooms/RoomManager.ts` — 단위 테스트 14개 통과
-- [ ] `src/socket/index.ts` — `attachHandlers(io, roomManager)` 진입점
-- [ ] `src/socket/handlers/roomHandlers.ts` — join/leave 흐름
-- [ ] `src/socket/handlers/webrtcHandlers.ts` — 순수 릴레이
-- [ ] `src/socket/handlers/chatHandlers.ts` — 메시지 + 레이트리밋
-- [ ] `src/socket/handlers/mediaHandlers.ts` — toggle 브로드캐스트
-- [ ] `src/socket/middleware/auth.ts` — displayName 검증
-- [ ] `src/socket/middleware/rateLimit.ts` — 이벤트별 레이트리밋
-- [ ] `src/utils/turnCredentials.ts` — HMAC-SHA1 (RFC 8489 §9.2)
-- [ ] `src/utils/logger.ts` — console.log 래퍼 (추후 교체 가능)
-- [ ] 통합 테스트 15개 통과
-- [ ] TURN 크리덴셜 테스트 5개 통과
+- [x] `apps/signaling-server/package.json` + tsconfig.json
+- [x] `src/index.ts` — HTTP 서버 + 소켓 초기화 + health + graceful shutdown
+- [x] `src/rooms/RoomManager.ts` — 단위 테스트 15개 통과
+- [x] `src/socket/index.ts` — `attachHandlers(io, roomManager)` 진입점
+- [x] `src/socket/handlers/roomHandlers.ts` — join/leave 흐름
+- [x] `src/socket/handlers/webrtcHandlers.ts` — 순수 릴레이
+- [x] `src/socket/handlers/chatHandlers.ts` — 메시지 + 레이트리밋
+- [x] `src/socket/handlers/mediaHandlers.ts` — toggle 브로드캐스트
+- [x] `src/socket/middleware/auth.ts` — displayName 검증
+- [x] `src/socket/middleware/rateLimit.ts` — 이벤트별 레이트리밋
+- [x] `src/utils/turnCredentials.ts` — HMAC-SHA1 (RFC 8489 §9.2)
+- [x] `src/utils/logger.ts` — console.log 래퍼 (추후 교체 가능)
+- [x] 통합 테스트 17개 통과
+- [x] TURN 크리덴셜 테스트 5개 통과
 
 **TURN 크리덴셜 API는 시그널링 서버가 room:joined에서 직접 생성하여 전달한다.**
 **Next.js API Route (`/api/turn-credentials`)는 불필요 → 삭제.**
