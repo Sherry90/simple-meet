@@ -1,0 +1,14 @@
+export const MAX_PARTICIPANTS = 8;
+export const RECOMMENDED_MAX = 4;
+export const MESSAGE_MAX_LENGTH = 500;
+export const DISPLAY_NAME_MIN = 1;
+export const DISPLAY_NAME_MAX = 50;
+export const ROOM_CODE_LENGTH = 6;
+export const ROOM_CODE_CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const ROOM_CODE_PATTERN = /^[A-HJ-NP-Z2-9]{3}-[A-HJ-NP-Z2-9]{3}$/;
+export const ICE_RESTART_MAX = 3;
+export const VIDEO_MAX_BITRATE = 8_000_000;
+export const TURN_CREDENTIAL_TTL = 86400;
+export const CHAT_RATE_LIMIT_MS = 500;
+export const SOCKET_RECONNECT_DELAY = 1000;
+export const SOCKET_RECONNECT_MAX = 5;
