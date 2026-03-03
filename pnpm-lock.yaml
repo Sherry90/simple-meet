@@ -42,6 +42,9 @@ importers:
       vitest:
         specifier: ^2.0.0
         version: 2.1.9(@types/node@20.19.35)(jsdom@24.1.3)
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
 
   apps/web:
     dependencies:
