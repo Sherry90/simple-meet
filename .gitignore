@@ -1,5 +1,11 @@
 node_modules/
 .env
 .env.local
+.env.infra
 dist/
 .DS_Store
+.next/
+infra/certs/
+*.tsbuildinfo
+.idea/
+.claude/
