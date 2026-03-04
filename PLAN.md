@@ -1536,6 +1536,23 @@ echo -e "${GREEN}=== 모든 검증 통과 — PART 2 진입 허용 ===${NC}"
 
 **이 스크립트가 `exit 0`으로 종료 = PART 2 진입 조건 충족.**
 
+#### Phase 3 구현 체크리스트
+
+- [x] coturn 설치 (Homebrew) + `start-coturn.sh` (`--no-cli` 추가)
+- [x] Nginx 설치 (Homebrew) + `start-nginx.sh` (기존 프로세스 중지 후 시작)
+- [x] mkcert 인증서 생성 (`setup-mkcert.sh`)
+- [x] Nginx `sites/active.conf` → `local.conf` 심볼릭 링크
+- [x] `scripts/validate-infra.sh` — 검증 1~6 자동화 (macOS 호환)
+- [x] `scripts/validate-webrtc-stack.ts` — 검증 7 Playwright WebRTC P2P
+- [x] 루트 `package.json`에 playwright, tsx, socket.io-client devDependency 추가
+- [x] 검증 1: coturn STUN 동작 확인 (reflexive addr 수신)
+- [x] 검증 2: coturn TURN 릴레이 동작 확인 (relay addr 할당)
+- [x] 검증 3: 시그널링 서버 테스트 37개 통과
+- [x] 검증 4: room:joined에 iceServers(TURN 포함) 확인
+- [x] 검증 6: Nginx HTTPS 502 응답 (SSL 종료 정상)
+- [x] 검증 6-WSS: Nginx WSS 프록시 연결 성공
+- [x] 검증 7: WebRTC P2P 연결 성립 (2 피어 connected, srflx 후보)
+
 ---
 
 ## PART 2: 프론트엔드
