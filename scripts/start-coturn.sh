@@ -27,6 +27,7 @@ turnserver \
   --static-auth-secret="$TURN_SECRET" \
   --allow-loopback-peers \
   --no-multicast-peers \
+  --no-cli \
   --fingerprint \
   --log-file=stdout \
   --min-port=49152 \
