@@ -4,7 +4,6 @@
     "dev": "bash scripts/dev.sh",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
-    "lint": "pnpm -r lint",
     "validate-infra": "bash scripts/validate-infra.sh"
   },
   "devDependencies": {
