@@ -10,6 +10,7 @@
   "dependencies": {
     "@meet/shared": "workspace:*",
     "immer": "^10.0.0",
+    "lucide-react": "^0.576.0",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -20,6 +21,7 @@
     "@playwright/test": "^1.44.0",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^20.19.35",
     "@types/react": "^19.0.0",
     "@vitejs/plugin-react": "^5.1.4",
