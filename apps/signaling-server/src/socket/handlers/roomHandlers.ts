@@ -51,6 +51,14 @@ export function registerRoomHandlers(
       return;
     }
 
+    if (result.evictedSocketId) {
+      const evictedSocket = io.sockets.sockets.get(result.evictedSocketId);
+      if (evictedSocket) {
+        evictedSocket.leave(result.room.roomId);
+        evictedSocket.disconnect(true);
+      }
+    }
+
     socket.join(result.room.roomId);
 
     const iceServers = buildIceServers(turnSecret, turnHost, turnPort);

@@ -28,6 +28,7 @@ type JoinSuccess = {
   room: Room;
   participant: ServerParticipant;
   existingPeers: ServerParticipant[];
+  evictedSocketId?: string;
 };
 type JoinFailure = { ok: false; error: MeetErrorCode };
 type JoinResult = JoinSuccess | JoinFailure;
@@ -75,12 +76,7 @@ export class RoomManager {
       this.rooms.set(data.roomId, room);
     }
 
-    // 5. 인원 초과 검사
-    if (room.participants.size >= MAX_PARTICIPANTS) {
-      return { ok: false, error: MeetErrorCode.ROOM_FULL };
-    }
-
-    // 6. 동일 socketId 중복 방지
+    // 5. 동일 socketId 중복 방지
     if (room.participants.has(socketId)) {
       const existing = room.participants.get(socketId)!;
       return {
@@ -93,14 +89,23 @@ export class RoomManager {
       };
     }
 
-    // 7. 동일 userId 중복 검증
+    // 6. 동일 userId 재연결 → 이전 participant evict
+    let evictedSocketId: string | undefined;
     for (const p of room.participants.values()) {
       if (p.userId === data.userId) {
-        return { ok: false, error: MeetErrorCode.DUPLICATE_USER_ID };
+        evictedSocketId = p.socketId;
+        room.participants.delete(p.socketId);
+        this.socketToRoom.delete(p.socketId);
+        break;
       }
     }
 
-    // 8. existingPeers (본인 추가 전)
+    // 7. 인원 초과 검사
+    if (room.participants.size >= MAX_PARTICIPANTS) {
+      return { ok: false, error: MeetErrorCode.ROOM_FULL };
+    }
+
+    // 8. existingPeers (본인 추가 전, evict된 피어 제외됨)
     const existingPeers = [...room.participants.values()];
 
     // 9. participant 생성 + 추가
@@ -119,7 +124,7 @@ export class RoomManager {
     // 10. socketToRoom 매핑
     this.socketToRoom.set(socketId, data.roomId);
 
-    return { ok: true, room, participant, existingPeers };
+    return { ok: true, room, participant, existingPeers, evictedSocketId };
   }
 
   leave(socketId: string): LeaveResult {

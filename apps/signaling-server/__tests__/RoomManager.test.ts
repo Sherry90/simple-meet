@@ -63,11 +63,43 @@ describe('RoomManager', () => {
     expect(result.ok).toBe(true);
   });
 
-  it('join: 동일 userId 다른 소켓으로 같은 방 입장 시 DUPLICATE_USER_ID 에러', () => {
+  it('join: 동일 userId 다른 소켓으로 재연결 시 이전 participant evict 후 성공', () => {
     const userId = crypto.randomUUID();
     rm.join('s1', makeJoinData({ userId }));
     const result = rm.join('s2', makeJoinData({ userId }));
-    expect(result).toEqual({ ok: false, error: MeetErrorCode.DUPLICATE_USER_ID });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.participant.socketId).toBe('s2');
+    expect(result.evictedSocketId).toBe('s1');
+  });
+
+  it('join: evict 후 이전 socketId의 socketToRoom 매핑 제거', () => {
+    const userId = crypto.randomUUID();
+    rm.join('s1', makeJoinData({ userId }));
+    rm.join('s2', makeJoinData({ userId }));
+    expect(rm.getRoomIdBySocketId('s1')).toBeUndefined();
+    expect(rm.getRoomIdBySocketId('s2')).toBe(VALID_ROOM);
+  });
+
+  it('join: evict된 socketId로 cleanup 시 null 반환', () => {
+    const userId = crypto.randomUUID();
+    rm.join('s1', makeJoinData({ userId }));
+    rm.join('s2', makeJoinData({ userId }));
+    expect(rm.cleanup('s1')).toBeNull();
+  });
+
+  it('join: evict 시 existingPeers에 evict된 피어 미포함', () => {
+    const userId1 = crypto.randomUUID();
+    const userId2 = crypto.randomUUID();
+    rm.join('s1', makeJoinData({ userId: userId1 }));
+    rm.join('s2', makeJoinData({ userId: userId2 }));
+    // s1과 같은 userId로 s3이 재연결
+    const result = rm.join('s3', makeJoinData({ userId: userId1 }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.existingPeers).toHaveLength(1);
+    expect(result.existingPeers[0].userId).toBe(userId2);
+    expect(result.evictedSocketId).toBe('s1');
   });
 
   it('join: 이미 다른 방에 있는 socketId는 기존 방에서 자동 leave 후 입장', () => {
